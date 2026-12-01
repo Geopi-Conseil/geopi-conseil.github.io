@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>#30DayMapChallenge 2026 · 28 cartes · Géopi Conseil</title>
+<meta name="description" content="28 cartes réalisées en novembre 2026 pour le #30DayMapChallenge par Josselin Thonnelier (Géopi Conseil) : séismes, inondations, catastrophes naturelles, eau, climat, OpenStreetMap.">
+<link rel="canonical" href="https://geopi-conseil.github.io/30daymapchallenge.html">
+<meta name="theme-color" content="#2f7470">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Géopi Conseil">
+<meta property="og:title" content="#30DayMapChallenge 2026 · 28 cartes en 30 jours">
+<meta property="og:description" content="Séismes, inondations, catastrophes naturelles, eau, climat : une carte par jour en novembre 2026, réalisée avec QGIS et des données publiques.">
+<meta property="og:url" content="https://geopi-conseil.github.io/30daymapchallenge.html">
+<meta property="og:image" content="https://geopi-conseil.github.io/og-30daymapchallenge.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/30dmc/j01-md.webp" as="image" fetchpriority="high">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ImageGallery",
+ "name": "#30DayMapChallenge 2026 · 28 cartes",
+ "url": "https://geopi-conseil.github.io/30daymapchallenge.html",
+ "inLanguage": "fr",
+ "datePublished": "2026-12-01",
+ "author": {"@type": "Person", "name": "Josselin Thonnelier", "worksFor": {"@id": "https://geopi-conseil.github.io/#entreprise"}},
+ "publisher": {"@id": "https://geopi-conseil.github.io/#entreprise"},
+ "about": ["Cartographie", "Risques naturels", "Catastrophes naturelles", "QGIS"]
+}
+</script>
+<style>
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/open-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/open-sans-600.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/open-sans-700.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/caveat-700.woff2) format('woff2')}
+/* Layout : colonne centrée 1120px, hero centré puis rangées alternées texte/visuel, séparateurs à étiquette mono. */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f3f7f6;
+  --ink:#1c2625;
+  --ink-2:#465453;
+  --ink-3:#768584;
+  --line:#e1e8e7;
+  --accent:#2f7470;
+  --accent-text:#3d8480;
+  --accent-soft:#e4f0ef;
+  --btn-bg:#2f7470;
+  --btn-fg:#ffffff;
+  --btn-bg-hover:#245d5a;
+  --danger:#b42318;
+  --warn:#9a6212;
+  --warn-soft:#fbf0dc;
+  --warn-line:#efd6a6;
+  --contour:rgba(61,132,128,.10);
+  --shadow:0 18px 40px rgba(20,40,38,.10);
+  --logo-chip:transparent;
+
+  --f-display:'Poppins','Open Sans',system-ui,sans-serif;
+  --f-body:'Open Sans','Helvetica Neue',Arial,sans-serif;
+  --f-mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,'Liberation Mono',monospace;
+  --f-hand:'Caveat','Segoe Script',cursive;
+
+  --maxw:1120px;
+  --gutter:clamp(16px,4vw,32px);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1514;--bg-soft:#141d1c;--ink:#e6eeed;--ink-2:#b2c0be;--ink-3:#83928f;--line:#253230;
+  --accent:#6cc0ba;--accent-text:#7ccbc5;--accent-soft:#183331;--btn-bg:#6cc0ba;--btn-fg:#0b1817;--btn-bg-hover:#8fd3ce;
+  --danger:#f97066;--warn:#f0c071;--warn-soft:#33270f;--warn-line:#5a4519;--contour:rgba(124,203,197,.10);
+  --shadow:0 18px 40px rgba(0,0,0,.45);--logo-chip:#ffffff;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514;--bg-soft:#141d1c;--ink:#e6eeed;--ink-2:#b2c0be;--ink-3:#83928f;--line:#253230;
+  --accent:#6cc0ba;--accent-text:#7ccbc5;--accent-soft:#183331;--btn-bg:#6cc0ba;--btn-fg:#0b1817;--btn-bg-hover:#8fd3ce;
+  --danger:#f97066;--warn:#f0c071;--warn-soft:#33270f;--warn-line:#5a4519;--contour:rgba(124,203,197,.10);
+  --shadow:0 18px 40px rgba(0,0,0,.45);--logo-chip:#ffffff;color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;color:var(--ink)}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* ---- en-tête ---- */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;background:var(--logo-chip);border-radius:8px;padding:4px 6px;margin-left:-6px}
+.brand img{height:30px;width:auto}
+.nav{display:flex;gap:4px;flex:1}
+.nav a{font-family:var(--f-display);font-size:14.5px;color:var(--ink-2);padding:8px 12px;border-radius:8px;transition:color .15s,background .15s}
+.nav a:hover{color:var(--ink);background:var(--bg-soft)}
+.header-cta{display:flex;gap:10px;align-items:center}
+.menu-btn{display:none;width:42px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:20px;height:20px}
+
+/* ---- boutons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:500;font-size:14.5px;line-height:1;padding:12px 18px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s;white-space:nowrap}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.btn-solid{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-solid:hover{background:var(--btn-bg-hover)}
+.btn-line{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--accent);color:var(--accent-text)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-sm{padding:9px 14px;font-size:13.5px}
+.divider{display:flex;align-items:center;gap:18px;margin-block:clamp(72px,10vw,112px) 40px;font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.18;letter-spacing:-.015em}
+.sec-head p{color:var(--ink-2);margin-top:12px;max-width:60ch}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.eyebrow svg{width:14px;height:14px}
+.badge{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border:1px solid var(--warn-line);border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:6px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.f-text{display:flex;flex-direction:column;gap:16px;min-width:0}
+.f-text h3{font-weight:600;font-size:clamp(24px,2.8vw,32px);line-height:1.2;letter-spacing:-.01em}
+.f-text > p{color:var(--ink-2);max-width:54ch}
+.metrics{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.metrics span{display:inline-flex;align-items:center}
+.metrics b{font-family:var(--f-mono);font-weight:500;color:var(--ink);margin-right:5px;font-variant-numeric:tabular-nums}
+.site-footer{padding-block:28px;font-size:13px;color:var(--ink-3)}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.footer-inner .mono{font-family:var(--f-mono);font-size:12px}
+
+.link-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:var(--accent-text)}
+
+.nav a[aria-current="page"]{color:var(--ink);background:var(--bg-soft)}
+.dmc-hero{padding-block:clamp(40px,7vw,76px) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end}
+.dmc-hero h1{font-weight:600;font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.02em;margin-top:14px}
+.dmc-hero h1 .hand{font-family:var(--f-hand);font-weight:700;color:var(--accent-text);font-size:1.15em;letter-spacing:0}
+.dmc-hero .lede{color:var(--ink-2);font-size:clamp(16px,1.5vw,17.5px);margin-top:18px;max-width:58ch}
+.dmc-hero .side{display:flex;flex-direction:column;gap:18px;padding-bottom:6px}
+.dmc-hero .metrics{font-size:14.5px}
+.dmc-hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* visionneuse */
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,36px);align-items:start;margin-top:clamp(32px,5vw,52px)}
+.v-main{min-width:0}
+.v-stage{position:relative;height:clamp(420px,calc(100vh - 170px),900px);display:grid;place-items:center;padding:clamp(12px,2vw,22px);background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;overflow:hidden;isolation:isolate;touch-action:pan-y}
+.v-stage::before{content:"";position:absolute;inset:-40%;z-index:-1;background:repeating-radial-gradient(ellipse at 30% 40%,transparent 0 26px,var(--contour) 26px 27px)}
+.v-stage img{max-width:100%;max-height:calc(clamp(420px,calc(100vh - 170px),900px) - 2*clamp(12px,2vw,22px));width:auto;height:auto;border-radius:6px;box-shadow:var(--shadow);transition:opacity .25s ease}
+.v-stage img.loading{opacity:.35}
+.v-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(20,40,38,.12);transition:border-color .15s,color .15s}
+.v-arrow:hover{border-color:var(--accent);color:var(--accent-text)}
+.v-arrow svg{width:20px;height:20px}
+.v-prev{left:14px}.v-next{right:14px}
+.v-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-family:var(--f-mono);font-size:12.5px;color:var(--ink-3)}
+.v-bar .count b{color:var(--ink);font-weight:500}
+.v-tools{display:flex;gap:8px;flex-wrap:wrap}
+.v-cap{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px;padding:clamp(20px,2.4vw,26px);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.v-cap h2{font-weight:600;font-size:clamp(22px,2.2vw,27px);line-height:1.2;letter-spacing:-.01em}
+.v-cap p{color:var(--ink-2);font-size:15.5px}
+.v-cap dl{margin:2px 0 0;border-top:1px solid var(--line)}
+.v-cap dl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.v-cap dt{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.v-cap dd{margin:0;font-size:14px;color:var(--ink)}
+.v-progress{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.v-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+
+/* toutes les cartes */
+.dmc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.dmc-grid a{display:flex;flex-direction:column;gap:8px;padding:8px 8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);height:100%;transition:border-color .15s,transform .2s}
+.dmc-grid a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.dmc-grid a[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.dmc-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:7px;border:1px solid var(--line);background:var(--bg-soft)}
+.dmc-grid .d{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;color:var(--accent-text);padding-inline:2px}
+.dmc-grid .t{font-family:var(--f-display);font-weight:500;font-size:13.5px;line-height:1.35;color:var(--ink);padding-inline:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.dmc-grid a:hover{transform:none}.v-stage img{transition:none}}
+
+/* appel à l'action */
+.dmc-cta{margin-top:clamp(56px,8vw,88px);border:1px solid var(--line);border-radius:18px;background:var(--bg-soft);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px;align-items:center}
+.dmc-cta h2{font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.2}
+.dmc-cta p{color:var(--ink-2);margin-top:10px;max-width:62ch}
+.dmc-cta .actions{display:flex;flex-wrap:wrap;gap:10px}
+.site-footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line)}
+
+@media (max-width:960px){
+  .nav{display:none}
+  .header-inner{justify-content:space-between}
+  .header-cta .btn-line{display:none}
+  .menu-btn{display:inline-flex}
+  .nav.open{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px var(--gutter) 16px}
+  .dmc-hero,.viewer,.dmc-cta{grid-template-columns:minmax(0,1fr)}
+  .v-cap{position:static}
+  .v-stage{height:auto;min-height:0}
+  .v-stage img{max-height:none;width:100%}
+}
+@media (max-width:560px){
+  .header-cta .btn-solid .long{display:none}
+  .v-arrow{width:40px;height:40px}
+  .v-prev{left:8px}.v-next{right:8px}
+  .dmc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Géopi, accueil"><img src="img/logo.webp" width="481" height="187" decoding="async" alt="GÉOPI"></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html#services">Offre</a>
+      <a href="index.html#methode">Méthode</a>
+      <a href="index.html#realisations">Réalisations</a>
+      <a href="30daymapchallenge.html" aria-current="page">Cartes</a>
+      <a href="index.html#a-propos">À propos</a>
+      <a href="index.html#faq">Questions</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-line btn-sm" href="plaquette_geopi.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        Plaquette
+      </a>
+      <a class="btn btn-solid btn-sm" href="index.html#contact"><span><span class="long">Prendre </span>rendez-vous</span> <span class="arr">→</span></a>
+      <button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="dmc-hero">
+    <div>
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>#30DayMapChallenge · novembre 2026</div>
+      <h1>28 cartes en <span class="hand">30 jours</span></h1>
+      <p class="lede">Chaque novembre, le #30DayMapChallenge propose un thème par jour aux cartographes du monde entier. J’en ai fait un terrain d’exploration des données publiques sur les risques&nbsp;: séismes, inondations, catastrophes naturelles, eau et climat.</p>
+    </div>
+    <div class="side">
+      <div class="metrics"><span><b>28</b>cartes</span><span><b>15+</b>jeux de données publics</span><span><b>QGIS</b>3.40</span></div>
+      <div class="actions">
+        <a class="btn btn-solid" href="#visionneuse">Lancer le diaporama <span class="arr">→</span></a>
+        <a class="btn btn-line" href="#toutes">Toutes les cartes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="viewer" id="visionneuse" aria-roledescription="diaporama" aria-label="Diaporama des cartes du #30DayMapChallenge" hidden>
+    <div class="v-main">
+      <div class="v-stage" id="v-stage">
+        <img id="v-img" src="img/30dmc/j01-md.webp" srcset="img/30dmc/j01-md.webp 800w, img/30dmc/j01-lg.webp 1600w" sizes="(min-width: 961px) 720px, 100vw" width="800" height="1000" alt="Carte du jour 1 : Quand l’Hexagone tremble" fetchpriority="high" decoding="async">
+        <button class="v-arrow v-prev" type="button" id="v-prev" aria-label="Carte précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="v-arrow v-next" type="button" id="v-next" aria-label="Carte suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="v-bar">
+        <span class="count" id="v-count"><b>1</b> / 28</span>
+        <span class="v-tools">
+          <button class="btn btn-line btn-sm" type="button" id="v-play" aria-pressed="false">Lecture auto</button>
+          <a class="btn btn-line btn-sm" id="v-big" href="img/30dmc/j01-lg.webp" target="_blank" rel="noopener">Voir en grand ↗</a>
+        </span>
+      </div>
+    </div>
+    <aside class="v-cap" aria-live="polite">
+      <div class="v-progress" aria-hidden="true"><i id="v-prog"></i></div>
+      <div class="eyebrow" id="v-day">Jour 1 · Points</div>
+      <h2 id="v-title">Quand l’Hexagone tremble</h2>
+      <p id="v-text">11 764 séismes de magnitude 2 ou plus enregistrés en France métropolitaine depuis 2000. Chaque épicentre est un point, d’autant plus gros et plus chaud que la secousse a été forte.</p>
+      <dl>
+        <div><dt>Données</dt><dd id="v-src">BCSF-RéNaSS</dd></div>
+        <div><dt>Outil</dt><dd>QGIS 3.40</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <section id="toutes">
+    <div class="divider">Toutes les cartes</div>
+    <ol class="dmc-grid" id="dmc-grid">
+    <li id="jour-1"><a href="img/30dmc/j01-lg.webp" data-jour="1" data-theme="Points" data-titre="Quand l’Hexagone tremble" data-phrase="11 764 séismes de magnitude 2 ou plus enregistrés en France métropolitaine depuis 2000. Chaque épicentre est un point, d’autant plus gros et plus chaud que la secousse a été forte." data-sources="BCSF-RéNaSS" data-w="800" data-h="1000"><img src="img/30dmc/j01-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 1 : Quand l’Hexagone tremble"><span class="d">Jour 1 · Points</span><span class="t">Quand l’Hexagone tremble</span></a></li>
+    <li id="jour-2"><a href="img/30dmc/j02-lg.webp" data-jour="2" data-theme="Lines" data-titre="Le pouls sismique de l’Hexagone" data-phrase="Les mêmes 11 764 séismes transformés en 62 lignes : chaque ligne est une coupe ouest-est du territoire, qui se soulève là où les épicentres sont les plus denses." data-sources="BCSF-RéNaSS" data-w="800" data-h="998"><img src="img/30dmc/j02-sm.webp" width="360" height="449" loading="lazy" decoding="async" alt="Carte du jour 2 : Le pouls sismique de l’Hexagone"><span class="d">Jour 2 · Lines</span><span class="t">Le pouls sismique de l’Hexagone</span></a></li>
+    <li id="jour-3"><a href="img/30dmc/j03-lg.webp" data-jour="3" data-theme="Polygons" data-titre="Qui écoute la Terre ?" data-phrase="Les 208 stations sismiques permanentes et leurs polygones de Voronoï : chaque polygone réunit le territoire le plus proche d’une station, coloré selon le nombre de séismes qui s’y sont produits (2000-2026)." data-sources="RESIF · BCSF-RéNaSS" data-w="800" data-h="1004"><img src="img/30dmc/j03-sm.webp" width="360" height="452" loading="lazy" decoding="async" alt="Carte du jour 3 : Qui écoute la Terre ?"><span class="d">Jour 3 · Polygons</span><span class="t">Qui écoute la Terre ?</span></a></li>
+    <li id="jour-4"><a href="img/30dmc/j04-lg.webp" data-jour="4" data-theme="Clusters" data-titre="Nouvelle-Aquitaine : là où les inondations reviennent" data-phrase="Points chauds et points froids (Gi*) des reconnaissances de catastrophe naturelle « inondation » de 1982 à 2025 : 25 % des communes sont en point chaud, et 48 % de la population y vit." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="1000"><img src="img/30dmc/j04-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 4 : Nouvelle-Aquitaine : là où les inondations reviennent"><span class="d">Jour 4 · Clusters</span><span class="t">Nouvelle-Aquitaine : là où les inondations reviennent</span></a></li>
+    <li id="jour-5"><a href="img/30dmc/j05-lg.webp" data-jour="5" data-theme="Sight" data-titre="Le risque inondation qui ne se voit pas" data-phrase="93 279 repères de crues rappellent le niveau atteint par l’eau. Pourtant, dans bien des communes parmi les plus inondées, aucun repère n’est recensé : le risque reste invisible." data-sources="Plateforme des repères de crues · GASPAR" data-w="800" data-h="1009"><img src="img/30dmc/j05-sm.webp" width="360" height="454" loading="lazy" decoding="async" alt="Carte du jour 5 : Le risque inondation qui ne se voit pas"><span class="d">Jour 5 · Sight</span><span class="t">Le risque inondation qui ne se voit pas</span></a></li>
+    <li id="jour-6"><a href="img/30dmc/j06-lg.webp" data-jour="6" data-theme="Vintage" data-titre="Paris sous les eaux" data-phrase="Un plan à la manière de 1910 des quartiers que submergerait aujourd’hui une crue semblable à celle de janvier 1910 : 11 % de la surface de Paris, et les caves de 20 % de la ville." data-sources="DRIEAT (TRI Métropole francilienne) · BD TOPO IGN" data-w="800" data-h="999"><img src="img/30dmc/j06-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 6 : Paris sous les eaux"><span class="d">Jour 6 · Vintage</span><span class="t">Paris sous les eaux</span></a></li>
+    <li id="jour-7"><a href="img/30dmc/j07-lg.webp" data-jour="7" data-theme="10 minute map" data-titre="10 minutes à pied" data-phrase="La ville de Niort accessible à pied en 10 minutes depuis le centroïde de la commune, cartographiée en moins de 10 minutes." data-sources="BD TOPO IGN" data-w="800" data-h="1008"><img src="img/30dmc/j07-sm.webp" width="360" height="454" loading="lazy" decoding="async" alt="Carte du jour 7 : 10 minutes à pied"><span class="d">Jour 7 · 10 minute map</span><span class="t">10 minutes à pied</span></a></li>
+    <li id="jour-8"><a href="img/30dmc/j08-lg.webp" data-jour="8" data-theme="Utopia" data-titre="À l’abri des catastrophes ?" data-phrase="260 communes de métropole n’ont jamais été reconnues en état de catastrophe naturelle depuis la création du régime en 1982 : les « irréductibles »." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="1000"><img src="img/30dmc/j08-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 8 : À l’abri des catastrophes ?"><span class="d">Jour 8 · Utopia</span><span class="t">À l’abri des catastrophes ?</span></a></li>
+    <li id="jour-9"><a href="img/30dmc/j09-lg.webp" data-jour="9" data-theme="Urban-rural" data-titre="Urbain / rural : qui est le plus « catastrophé » ?" data-phrase="Les communes urbaines denses comptent 2,09 fois plus d’arrêtés de catastrophe naturelle que les communes rurales. Carte bivariée des niveaux relatifs de reconnaissance." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="995"><img src="img/30dmc/j09-sm.webp" width="360" height="448" loading="lazy" decoding="async" alt="Carte du jour 9 : Urbain / rural : qui est le plus « catastrophé » ?"><span class="d">Jour 9 · Urban-rural</span><span class="t">Urbain / rural : qui est le plus « catastrophé » ?</span></a></li>
+    <li id="jour-10"><a href="img/30dmc/j10-lg.webp" data-jour="10" data-theme="Prompting only" data-titre="Le calendrier des inondations" data-phrase="Le mois où démarrent le plus souvent les inondations reconnues, par département : orages de fin de printemps au nord, épisodes d’automne sur l’arc méditerranéen. Carte produite de bout en bout par une IA pilotant QGIS." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="999"><img src="img/30dmc/j10-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 10 : Le calendrier des inondations"><span class="d">Jour 10 · Prompting only</span><span class="t">Le calendrier des inondations</span></a></li>
+    <li id="jour-11"><a href="img/30dmc/j11-lg.webp" data-jour="11" data-theme="Sound" data-titre="Quand l’orage gronde" data-phrase="Nombre moyen de jours par an où le tonnerre a été entendu, sur la période 1991-2020, à partir de 144 stations météorologiques." data-sources="Météo-France" data-w="800" data-h="999"><img src="img/30dmc/j11-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 11 : Quand l’orage gronde"><span class="d">Jour 11 · Sound</span><span class="t">Quand l’orage gronde</span></a></li>
+    <li id="jour-12"><a href="img/30dmc/j12-lg.webp" data-jour="12" data-theme="Power" data-titre="Quels aléas naturels exposent les centrales nucléaires ?" data-phrase="La répartition par type d’aléa des arrêtés de catastrophe naturelle (1982-2025) dans un rayon de 15 km autour de chacune des 18 centrales nucléaires." data-sources="Base GASPAR · ASN / EDF" data-w="800" data-h="999"><img src="img/30dmc/j12-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 12 : Quels aléas naturels exposent les centrales nucléaires ?"><span class="d">Jour 12 · Power</span><span class="t">Quels aléas naturels exposent les centrales nucléaires ?</span></a></li>
+    <li id="jour-13"><a href="img/30dmc/j13-lg.webp" data-jour="13" data-theme="Interactions" data-titre="Quand l’Homme fait trembler la Terre" data-phrase="Les séismes « induits » par les activités humaines (gaz à Lacq, géothermie en Alsace et à Bâle) et les tirs de carrière, face aux séismes naturels, de 2000 à 2026." data-sources="BCSF-RéNaSS" data-w="800" data-h="999"><img src="img/30dmc/j13-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 13 : Quand l’Homme fait trembler la Terre"><span class="d">Jour 13 · Interactions</span><span class="t">Quand l’Homme fait trembler la Terre</span></a></li>
+    <li id="jour-14"><a href="img/30dmc/j14-lg.webp" data-jour="14" data-theme="Borgesian map" data-titre="Les catastrophes, selon une certaine encyclopédie" data-phrase="Un clin d’œil à l’encyclopédie chinoise de Borges : chaque commune prend la couleur de la catastrophe la plus rare qu’elle ait connue depuis 1982, parmi les catégories de l’administration." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="840"><img src="img/30dmc/j14-sm.webp" width="360" height="378" loading="lazy" decoding="async" alt="Carte du jour 14 : Les catastrophes, selon une certaine encyclopédie"><span class="d">Jour 14 · Borgesian map</span><span class="t">Les catastrophes, selon une certaine encyclopédie</span></a></li>
+    <li id="jour-15"><a href="img/30dmc/j15-lg.webp" data-jour="15" data-theme="Inside out" data-titre="L’archipel des catastrophes" data-phrase="La carte inversée : seules les communes ayant connu le plus d’arrêtés de catastrophe naturelle sortent de l’eau. L’Hexagone a disparu, il reste l’archipel du risque." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="999"><img src="img/30dmc/j15-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 15 : L’archipel des catastrophes"><span class="d">Jour 15 · Inside out</span><span class="t">L’archipel des catastrophes</span></a></li>
+    <li id="jour-16"><a href="img/30dmc/j16-lg.webp" data-jour="16" data-theme="Collaborative map" data-titre="Une carte à mille mains" data-phrase="Les points d’eau de lutte contre les incendies ajoutés un à un par les contributeurs bénévoles d’OpenStreetMap en Aquitaine, colorés selon l’année de leur dernière modification." data-sources="© contributeurs OpenStreetMap" data-w="800" data-h="999"><img src="img/30dmc/j16-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 16 : Une carte à mille mains"><span class="d">Jour 16 · Collaborative map</span><span class="t">Une carte à mille mains</span></a></li>
+    <li id="jour-17"><a href="img/30dmc/j17-lg.webp" data-jour="17" data-theme="Light &amp; dark" data-titre="L’Hexagone vu de nuit" data-phrase="Ces lumières ne sont pas celles des villes : chaque commune brille selon le nombre de catastrophes naturelles reconnues sur son territoire depuis 1982." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="999"><img src="img/30dmc/j17-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 17 : L’Hexagone vu de nuit"><span class="d">Jour 17 · Light &amp; dark</span><span class="t">L’Hexagone vu de nuit</span></a></li>
+    <li id="jour-18"><a href="img/30dmc/j18-lg.webp" data-jour="18" data-theme="NULL" data-titre="NULL" data-phrase="21 489 communes exposées à un risque naturel majeur n’ont aucun document d’information communal (DICRIM) enregistré dans la base nationale : le champ est vide." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="992"><img src="img/30dmc/j18-sm.webp" width="360" height="447" loading="lazy" decoding="async" alt="Carte du jour 18 : NULL"><span class="d">Jour 18 · NULL</span><span class="t">NULL</span></a></li>
+    <li id="jour-19"><a href="img/30dmc/j19-lg.webp" data-jour="19" data-theme="Smell" data-titre="2023 : l’été où l’Amérique du Nord a senti le brûlé" data-phrase="Le nombre de jours de fumée au-dessus du continent pendant la pire saison de feux de l’histoire du Canada : 17,2 millions d’hectares brûlés." data-sources="NOAA Hazard Mapping System · Natural Earth" data-w="800" data-h="999"><img src="img/30dmc/j19-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 19 : 2023 : l’été où l’Amérique du Nord a senti le brûlé"><span class="d">Jour 19 · Smell</span><span class="t">2023 : l’été où l’Amérique du Nord a senti le brûlé</span></a></li>
+    <li id="jour-20"><a href="img/30dmc/j20-lg.webp" data-jour="20" data-theme="Hexagons" data-titre="Les catastrophes naturelles, hexagone par hexagone" data-phrase="Chaque hexagone est découpé en six triangles, un par famille de catastrophe naturelle, dont la teinte traduit la fréquence des reconnaissances." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="999"><img src="img/30dmc/j20-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 20 : Les catastrophes naturelles, hexagone par hexagone"><span class="d">Jour 20 · Hexagons</span><span class="t">Les catastrophes naturelles, hexagone par hexagone</span></a></li>
+    <li id="jour-21"><a href="img/30dmc/j21-lg.webp" data-jour="21" data-theme="OpenStreetMap" data-titre="Mayotte, la carte d’après" data-phrase="Après le cyclone Chido (14 décembre 2024), les bénévoles d’OpenStreetMap ont ajouté 21 488 bâtiments en sept semaines, puis évalué 53 570 bâtiments, dont 13 729 détruits." data-sources="© contributeurs OpenStreetMap · HOT / OSM France" data-w="800" data-h="1000"><img src="img/30dmc/j21-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 21 : Mayotte, la carte d’après"><span class="d">Jour 21 · OpenStreetMap</span><span class="t">Mayotte, la carte d’après</span></a></li>
+    <li id="jour-22"><a href="img/30dmc/j22-lg.webp" data-jour="22" data-theme="Projections" data-titre="La Terre est plate" data-phrase="Une projection azimutale équidistante centrée sur le pôle Nord, prise au pied de la lettre : la planète devient un disque." data-sources="Natural Earth" data-w="800" data-h="999"><img src="img/30dmc/j22-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 22 : La Terre est plate"><span class="d">Jour 22 · Projections</span><span class="t">La Terre est plate</span></a></li>
+    <li id="jour-23"><a href="img/30dmc/j23-lg.webp" data-jour="23" data-theme="Taste" data-titre="Un arrière-goût de boue" data-phrase="Depuis 1982, les communes viticoles AOC comptent en moyenne 3,7 arrêtés « inondations et coulées de boue », contre 2,4 pour les autres communes. Légende en fiche de dégustation." data-sources="INAO · Base GASPAR" data-w="800" data-h="1001"><img src="img/30dmc/j23-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 23 : Un arrière-goût de boue"><span class="d">Jour 23 · Taste</span><span class="t">Un arrière-goût de boue</span></a></li>
+    <li id="jour-24"><a href="img/30dmc/j24-lg.webp" data-jour="24" data-theme="Network" data-titre="Vigicrues, plan du réseau" data-phrase="Les tronçons de vigilance crues redessinés en plan de métro : vingt « lignes », de la Loire à l’Isle, avec leurs correspondances." data-sources="Vigicrues" data-w="800" data-h="1000"><img src="img/30dmc/j24-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 24 : Vigicrues, plan du réseau"><span class="d">Jour 24 · Network</span><span class="t">Vigicrues, plan du réseau</span></a></li>
+    <li id="jour-25"><a href="img/30dmc/j25-lg.webp" data-jour="25" data-theme="Is this a map?" data-titre="Les rayures des catastrophes" data-phrase="À la manière des « warming stripes » : une tuile par département, une rayure par année de 1982 à 2025. Plus la rayure est sombre, plus la part de communes reconnues en catastrophe naturelle est élevée." data-sources="Base GASPAR (Géorisques)" data-w="800" data-h="993"><img src="img/30dmc/j25-sm.webp" width="360" height="447" loading="lazy" decoding="async" alt="Carte du jour 25 : Les rayures des catastrophes"><span class="d">Jour 25 · Is this a map?</span><span class="t">Les rayures des catastrophes</span></a></li>
+    <li id="jour-26"><a href="img/30dmc/j26-lg.webp" data-jour="26" data-theme="Water" data-titre="L’eau qui manque" data-phrase="L’eau se cartographie ici par son absence : depuis 2017, la moitié des communes ont passé près de deux ans sous restriction d’eau de niveau « alerte » ou supérieur." data-sources="VigiEau" data-w="800" data-h="1000"><img src="img/30dmc/j26-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 26 : L’eau qui manque"><span class="d">Jour 26 · Water</span><span class="t">L’eau qui manque</span></a></li>
+    <li id="jour-27"><a href="img/30dmc/j27-lg.webp" data-jour="27" data-theme="New tool" data-titre="Vieillir dans un Hexagone trop chaud" data-phrase="Un cartogramme des 75 ans et plus en 2050, coloré selon le nombre de jours au-dessus de 35 °C et de nuits tropicales qu’ils vivront dans une France à +2,7 °C." data-sources="DRIAS (TRACC) · INSEE" data-w="800" data-h="1000"><img src="img/30dmc/j27-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 27 : Vieillir dans un Hexagone trop chaud"><span class="d">Jour 27 · New tool</span><span class="t">Vieillir dans un Hexagone trop chaud</span></a></li>
+    <li id="jour-29"><a href="img/30dmc/j29-lg.webp" data-jour="29" data-theme="Raster" data-titre="20 000 briques sous les mers" data-phrase="La bathymétrie des côtes de Charente-Maritime, où chaque pixel de 500 m devient une brique." data-sources="SRTM15+ · communes IGN" data-w="800" data-h="1000"><img src="img/30dmc/j29-sm.webp" width="360" height="450" loading="lazy" decoding="async" alt="Carte du jour 29 : 20 000 briques sous les mers"><span class="d">Jour 29 · Raster</span><span class="t">20 000 briques sous les mers</span></a></li>
+    </ol>
+  </section>
+
+  <section class="dmc-cta">
+    <div>
+      <h2>Les mêmes données, au service de vos projets</h2>
+      <p>Ces cartes reposent sur les bases publiques que j’utilise en mission (GASPAR, Géorisques, BCSF-RéNaSS, Vigicrues, VigiEau, DRIAS, BD TOPO, OpenStreetMap). Diagnostic de territoire, cartographie des risques, valorisation de vos données&nbsp;: parlons de votre projet.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-solid" href="index.html#contact">Prendre rendez-vous <span class="arr">→</span></a>
+      <a class="btn btn-line" href="index.html#services">Découvrir l’offre</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Géopi · Géomatique &amp; géographie des risques</span>
+    <span class="mono">© 2026 Géopi Conseil · Josselin Thonnelier · EI · SIREN 811 365 881 · <a class="link-btn" href="index.html#mentions">Mentions légales</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mb=document.getElementById('menu-btn'),nav=document.getElementById('nav');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+
+  var liens=[].slice.call(document.querySelectorAll('#dmc-grid a')),N=liens.length,cur=0,timer=null,
+      viewer=document.getElementById('visionneuse'),img=document.getElementById('v-img'),
+      $=function(id){return document.getElementById(id)};
+  viewer.hidden=false;
+  function src(a,k){return 'img/30dmc/j'+('0'+a.dataset.jour).slice(-2)+'-'+k+'.webp'}
+  function precharger(i){var a=liens[(i+N)%N],p=new Image();p.sizes=img.sizes;p.srcset=src(a,'md')+' 800w, '+src(a,'lg')+' 1600w'}
+  function montrer(i,maj){
+    cur=(i+N)%N;var a=liens[cur],d=a.dataset;
+    img.classList.add('loading');
+    img.onload=function(){img.classList.remove('loading')};
+    img.width=+d.w;img.height=+d.h;
+    img.srcset=src(a,'md')+' 800w, '+src(a,'lg')+' 1600w';img.src=src(a,'md');
+    img.alt='Carte du jour '+d.jour+' : '+d.titre;
+    $('v-day').textContent='Jour '+d.jour+' · '+d.theme;$('v-title').textContent=d.titre;
+    $('v-text').textContent=d.phrase;$('v-src').textContent=d.sources;
+    $('v-count').innerHTML='<b>'+(cur+1)+'</b> / '+N;$('v-big').href=src(a,'lg');
+    $('v-prog').style.width=((cur+1)/N*100)+'%';
+    liens.forEach(function(l,k){l.setAttribute('aria-current',k===cur?'true':'false')});
+    if(maj!==false&&history.replaceState)history.replaceState(null,'','#jour-'+d.jour);
+    precharger(cur+1);precharger(cur-1);
+  }
+  function stop(){clearInterval(timer);timer=null;$('v-play').setAttribute('aria-pressed','false');$('v-play').textContent='Lecture auto'}
+  $('v-prev').addEventListener('click',function(){stop();montrer(cur-1)});
+  $('v-next').addEventListener('click',function(){stop();montrer(cur+1)});
+  $('v-play').addEventListener('click',function(){
+    if(timer){stop();return}
+    timer=setInterval(function(){montrer(cur+1)},6000);
+    this.setAttribute('aria-pressed','true');this.textContent='Pause'});
+  liens.forEach(function(a,k){a.addEventListener('click',function(e){
+    e.preventDefault();stop();montrer(k);viewer.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+    if(e.key==='ArrowRight'){stop();montrer(cur+1)}else if(e.key==='ArrowLeft'){stop();montrer(cur-1)}});
+  var x0=null,stage=$('v-stage');
+  stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>50){stop();montrer(cur+(dx<0?1:-1))}});
+  var m=/^#jour-(\d+)$/.exec(location.hash),k=0;
+  if(m)liens.forEach(function(a,i){if(a.dataset.jour===m[1])k=i});
+  montrer(k,false);
+  if(m)window.addEventListener('load',function(){setTimeout(function(){viewer.scrollIntoView({behavior:'auto'})},0)});
+})();
+</script>
+</body>
+</html>

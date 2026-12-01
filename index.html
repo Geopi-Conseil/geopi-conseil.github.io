@@ -346,6 +346,13 @@ a.f-media:hover img{transform:translateY(-4px)}
 .tool p{font-size:14px;color:var(--ink-2);padding-inline:4px}
 .tool .go{margin-top:auto;padding:6px 4px 0;font-family:var(--f-display);font-weight:500;font-size:13.5px;color:var(--accent-text);display:flex;align-items:center;gap:6px}
 
+/* ---- encart #30DayMapChallenge ---- */
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,14px)}
+.mosaic a{display:block;border-radius:8px;transition:transform .3s ease}
+.mosaic a:hover{transform:translateY(-4px)}
+.f-media.mosaic img{aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:8px}
+@media (prefers-reduced-motion:reduce){.mosaic a:hover{transform:none}}
+
 /* ---- à propos ---- */
 .about{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .about-text{display:flex;flex-direction:column;gap:16px}
@@ -462,6 +469,7 @@ dialog.legal::backdrop{background:rgba(10,20,19,.55)}
       <a href="#services">Offre</a>
       <a href="#methode">Méthode</a>
       <a href="#realisations">Réalisations</a>
+      <a href="30daymapchallenge.html">Cartes</a>
       <a href="#a-propos">À propos</a>
       <a href="#faq">Questions</a>
     </nav>
@@ -699,6 +707,29 @@ dialog.legal::backdrop{background:rgba(10,20,19,.55)}
     </div>
   </section>
 
+  <!-- CARTES -->
+  <section class="wrap" id="cartes">
+    <div class="divider">Cartes</div>
+    <article class="feature">
+      <div class="f-text">
+        <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>#30DayMapChallenge · novembre 2026</div>
+        <span class="svc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/></svg>Données &amp; cartographie</span>
+        <h3>28 cartes en 30 jours</h3>
+        <p>Un thème imposé chaque jour de novembre, une carte pour y répondre&nbsp;: séismes, inondations, catastrophes naturelles, eau et climat, cartographiés avec QGIS à partir de données publiques.</p>
+        <div class="metrics"><span><b>28</b>cartes</span><span><b>15+</b>jeux de données publics</span><span><b>QGIS</b>3.40</span></div>
+        <a class="btn btn-solid" href="30daymapchallenge.html">Voir le diaporama <span class="arr">→</span></a>
+      </div>
+      <div class="f-media mosaic">
+        <a href="30daymapchallenge.html#jour-1" aria-label="Jour 1 : Quand l’Hexagone tremble"><img src="img/30dmc/j01-sm.webp" width="360" height="450" decoding="async" loading="lazy" alt="Carte du jour 1 : Quand l’Hexagone tremble"></a>
+        <a href="30daymapchallenge.html#jour-6" aria-label="Jour 6 : Paris sous les eaux"><img src="img/30dmc/j06-sm.webp" width="360" height="450" decoding="async" loading="lazy" alt="Carte du jour 6 : Paris sous les eaux"></a>
+        <a href="30daymapchallenge.html#jour-17" aria-label="Jour 17 : L’Hexagone vu de nuit"><img src="img/30dmc/j17-sm.webp" width="360" height="450" decoding="async" loading="lazy" alt="Carte du jour 17 : L’Hexagone vu de nuit"></a>
+        <a href="30daymapchallenge.html#jour-24" aria-label="Jour 24 : Vigicrues, plan du réseau"><img src="img/30dmc/j24-sm.webp" width="360" height="450" decoding="async" loading="lazy" alt="Carte du jour 24 : Vigicrues, plan du réseau"></a>
+        <a href="30daymapchallenge.html#jour-4" aria-label="Jour 4 : Nouvelle-Aquitaine : là où les inondations reviennent"><img src="img/30dmc/j04-sm.webp" width="360" height="450" decoding="async" loading="lazy" alt="Carte du jour 4 : Nouvelle-Aquitaine : là où les inondations reviennent"></a>
+        <a href="30daymapchallenge.html#jour-25" aria-label="Jour 25 : Les rayures des catastrophes"><img src="img/30dmc/j25-sm.webp" width="360" height="450" decoding="async" loading="lazy" alt="Carte du jour 25 : Les rayures des catastrophes"></a>
+      </div>
+    </article>
+  </section>
+
   <!-- À PROPOS -->
   <section class="wrap" id="a-propos">
     <div class="divider">À propos</div>
@@ -890,6 +921,7 @@ dialog.legal::backdrop{background:rgba(10,20,19,.55)}
   document.getElementById('open-mentions').addEventListener('click',function(){dlg.showModal()});
   dlg.querySelector('.legal-close').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  if(location.hash==='#mentions')dlg.showModal();
 })();
 </script>
 </body>
